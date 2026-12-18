@@ -79,18 +79,14 @@ async function cargarPortada() {
     const data = await r.json();
     const cont = document.getElementById("heroSlides");
     cont.innerHTML = data.portada.map(s => `
-      <div class="hero-slide">
-        <img src="${esc(s.img)}" alt="${esc(s.titulo)}" onerror="this.style.display='none'">
-        <div class="hero-slide-content">
-          <h1>${esc(s.titulo)}</h1>
-          <p>${esc(s.subtitulo)}</p>
-        </div>
-      </div>
+      <a class="hero-slide" href="#productos" aria-label="${esc(s.titulo || 'Portada')}">
+        <img src="${esc(s.img)}" alt="${esc(s.titulo || 'Portada')}" onerror="this.style.display='none'">
+      </a>
     `).join("");
   } catch (e) {
     document.getElementById("heroSlides").innerHTML = `
       <div class="hero-slide">
-        <div class="hero-slide-content">
+        <div class="hero-slide-content" style="display:flex;">
           <h1>Richardo Brito</h1>
           <p>Catálogo online · Electrodomésticos, ropa, accesorios y más.</p>
         </div>
