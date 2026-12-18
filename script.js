@@ -16,20 +16,55 @@ let carrito = JSON.parse(localStorage.getItem("carrito_rb")) || [];
 let modoActual = localStorage.getItem("modo_rb") || "minorista";
 let categoriaActual = "Todos";
 let busqueda = "";
+let temaActual = localStorage.getItem("tema_rb") || "light";
+
+// Aplicar tema guardado al cargar
+document.documentElement.setAttribute("data-theme", temaActual);
 
 // Helper: Escapar HTML para evitar XSS
 const esc = (str) => String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // ============================
-// 1. CARGAR PRODUCTOS (FETCH)
+// ICONOS SVG DE CATEGORÍAS
+// ============================
+const CATEGORIAS_ICONOS = {
+  "Todos": `<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>`,
+  "Electrónicos": `<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>`,
+  "Ropa": `<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>`,
+  "Juguetes": `<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>`,
+  "Accesorios": `<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>`,
+  "Joyería": `<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/>`,
+  "Otros": `<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>`
+};
+
+// ============================
+// TEMA CLARO / OSCURO
+// ============================
+function toggleTheme() {
+  temaActual = temaActual === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", temaActual);
+  localStorage.setItem("tema_rb", temaActual);
+  actualizarIconoTema();
+}
+
+function actualizarIconoTema() {
+  const icon = document.getElementById("themeIcon");
+  if (!icon) return;
+  if (temaActual === "dark") {
+    icon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+  } else {
+    icon.innerHTML = `<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`;
+  }
+}
+
+// ============================
+// 1. CARGAR PRODUCTOS Y PORTADA
 // ============================
 async function cargarProductos() {
   try {
     const respuesta = await fetch('productos.json');
     if (!respuesta.ok) throw new Error("No se pudo cargar el JSON");
     productos = await respuesta.json();
-    
-    // Iniciar la vista después de cargar
     init();
   } catch (error) {
     console.error("Error cargando productos:", error);
@@ -37,15 +72,41 @@ async function cargarProductos() {
   }
 }
 
+async function cargarPortada() {
+  try {
+    const r = await fetch('productos-portada.json');
+    if (!r.ok) throw new Error("No portada");
+    const data = await r.json();
+    const cont = document.getElementById("heroSlides");
+    cont.innerHTML = data.portada.map(s => `
+      <div class="hero-slide">
+        <img src="${esc(s.img)}" alt="${esc(s.titulo)}" onerror="this.style.display='none'">
+        <div class="hero-slide-content">
+          <h1>${esc(s.titulo)}</h1>
+          <p>${esc(s.subtitulo)}</p>
+        </div>
+      </div>
+    `).join("");
+  } catch (e) {
+    document.getElementById("heroSlides").innerHTML = `
+      <div class="hero-slide">
+        <div class="hero-slide-content">
+          <h1>Richardo Brito</h1>
+          <p>Catálogo online · Electrodomésticos, ropa, accesorios y más.</p>
+        </div>
+      </div>`;
+  }
+}
+
 // ============================
 // 2. INICIALIZACIÓN DE UI
 // ============================
 function init() {
-  // Sincronizar botones de modo
   document.getElementById("btnMinorista").classList.toggle("active", modoActual === "minorista");
   document.getElementById("btnMayorista").classList.toggle("active", modoActual === "mayorista");
   actualizarContactoUI();
-
+  actualizarIconoTema();
+  cargarPortada();
   renderCategorias();
   renderProductos();
   renderCarrito();
@@ -63,8 +124,7 @@ function precioDe(p) {
 // ============================
 function cambiarModo(modo) {
   if (modo === modoActual) return;
-  
-  // Si hay productos, preguntar antes de vaciar
+
   if (carrito.length > 0) {
     if (!confirm("Cambiar de modo vaciará el carrito actual. ¿Continuar?")) return;
   }
@@ -72,32 +132,38 @@ function cambiarModo(modo) {
   carrito = [];
   modoActual = modo;
   guardar();
-  
-  // Actualizar UI
+
   document.getElementById("btnMinorista").classList.toggle("active", modo === "minorista");
   document.getElementById("btnMayorista").classList.toggle("active", modo === "mayorista");
   actualizarContactoUI();
-  
+
   renderProductos();
   renderCarrito();
 }
 
 function actualizarContactoUI() {
   const cfg = CONFIG[modoActual];
-  document.getElementById("waContact").href = `https://wa.me/${cfg.whatsapp}`;
-  document.getElementById("waLabel").textContent = `WhatsApp · ${cfg.etiqueta}`;
-  document.getElementById("waNumber").textContent = modoActual === "mayorista" ? "+53 53203180" : "+53 59371917";
+  const wa = document.getElementById("waContact");
+  if (wa) wa.href = `https://wa.me/${cfg.whatsapp}`;
+  const lbl = document.getElementById("waLabel");
+  if (lbl) lbl.textContent = `WhatsApp · ${cfg.etiqueta}`;
+  const num = document.getElementById("waNumber");
+  if (num) num.textContent = modoActual === "mayorista" ? "+53 53203180" : "+53 59371917";
 }
 
 // ============================
 // 4. CATEGORÍAS Y PRODUCTOS
 // ============================
 function renderCategorias() {
-  const cats = ["Todos", ...new Set(productos.map(p => p.cat))];
+  const cats = ["Todos", "Electrónicos", "Ropa", "Juguetes", "Accesorios", "Joyería", "Otros"];
   const cont = document.getElementById("categories");
-  cont.innerHTML = cats.map(c =>
-    `<button class="cat-chip ${c === categoriaActual ? 'active' : ''}" onclick="filtrarCat('${c}')">${c}</button>`
-  ).join("");
+  if (!cont) return;
+  cont.innerHTML = cats.map(c => `
+    <button class="cat-chip ${c === categoriaActual ? 'active' : ''}" onclick="filtrarCat('${c}')">
+      <svg viewBox="0 0 24 24">${CATEGORIAS_ICONOS[c]}</svg>
+      <span>${c}</span>
+    </button>
+  `).join("");
 }
 
 function filtrarCat(cat) {
@@ -108,6 +174,7 @@ function filtrarCat(cat) {
 
 function renderProductos() {
   const grid = document.getElementById("grid");
+  if (!grid) return;
   const filtrados = productos.filter(p => {
     const matchCat = categoriaActual === "Todos" || p.cat === categoriaActual;
     const matchBusq = p.nombre.toLowerCase().includes(busqueda.toLowerCase());
@@ -121,7 +188,7 @@ function renderProductos() {
 
   grid.innerHTML = filtrados.map(p => `
     <div class="card">
-      <img src="${p.img}" alt="${esc(p.nombre)}" loading="lazy" onerror="this.src='https://placehold.co/400x300/1a1a1a/d4af37?text=Sin+Imagen'">
+      <img src="${esc(p.img)}" alt="${esc(p.nombre)}" loading="lazy" onerror="this.src='https://placehold.co/400x300/eee/999?text=Sin+Imagen'">
       <div class="card-body">
         <div class="card-cat">${esc(p.cat)}</div>
         <div class="card-title">${esc(p.nombre)}</div>
@@ -142,7 +209,7 @@ function renderProductos() {
 function agregarCarrito(id, btn) {
   const prod = productos.find(p => p.id === id);
   if (!prod) return;
-  
+
   const precioActual = precioDe(prod);
   const existe = carrito.find(i => i.id === id && i.modo === modoActual);
 
@@ -192,8 +259,10 @@ function eliminarItem(id, modo) {
 
 function renderCarrito() {
   const cont = document.getElementById("cartItems");
+  if (!cont) return;
   const count = carrito.reduce((s, i) => s + i.cantidad, 0);
-  document.getElementById("cartCount").textContent = count;
+  const cartCount = document.getElementById("cartCount");
+  if (cartCount) cartCount.textContent = count;
 
   if (carrito.length === 0) {
     cont.innerHTML = `<div class="empty">Tu carrito está vacío <br><a href="#productos" class="empty-btn" onclick="toggleCart()">Seguir comprando</a></div>`;
@@ -204,7 +273,7 @@ function renderCarrito() {
 
   cont.innerHTML = carrito.map(i => `
     <div class="cart-item">
-      <img src="${i.img}" alt="${esc(i.nombre)}" onerror="this.src='https://placehold.co/100x100/1a1a1a/d4af37?text=Sin+Img'">
+      <img src="${esc(i.img)}" alt="${esc(i.nombre)}" onerror="this.src='https://placehold.co/100x100/eee/999?text=Sin+Img'">
       <div class="cart-item-info">
         <h4>${esc(i.nombre)} <span class="badge-modo">${i.modo}</span></h4>
         <p>${MONEDA}${i.precio.toFixed(2)} c/u</p>
@@ -241,13 +310,13 @@ function sendWhatsApp() {
   const modoTexto = modoActual.toUpperCase();
   let mensaje = `🛒 *NUEVO PEDIDO · ${modoTexto}*\n\n`;
   let total = 0;
-  
+
   carrito.forEach((i, idx) => {
     const subtotal = i.precio * i.cantidad;
     total += subtotal;
     mensaje += `${idx + 1}. ${i.nombre}\n   ${i.cantidad} x ${MONEDA}${i.precio.toFixed(2)} = ${MONEDA}${subtotal.toFixed(2)}\n\n`;
   });
-  
+
   mensaje += `━━━━━━━━━━━━━━━\n*TOTAL: ${MONEDA}${total.toFixed(2)}*\n\nGracias por su compra 🙌`;
 
   const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
@@ -263,22 +332,18 @@ function toggleCart() {
 }
 
 function toggleMenu() {
-  document.getElementById("mobileMenu").classList.toggle("open");
+  const m = document.getElementById("mobileMenu");
+  if (m) m.classList.toggle("open");
 }
 
 // Buscador escritorio
-document.getElementById("search").addEventListener("input", e => {
-  busqueda = e.target.value;
-  renderProductos();
-});
-
-// Buscador móvil
-document.getElementById("search-mobile").addEventListener("input", e => {
-  busqueda = e.target.value;
-  renderProductos();
-  // Sincronizar con el buscador de escritorio
-  document.getElementById("search").value = busqueda; 
-});
+const searchInput = document.getElementById("search");
+if (searchInput) {
+  searchInput.addEventListener("input", e => {
+    busqueda = e.target.value;
+    renderProductos();
+  });
+}
 
 // ============================
 // 8. ESTADO ABIERTO / CERRADO
@@ -286,13 +351,13 @@ document.getElementById("search-mobile").addEventListener("input", e => {
 function actualizarEstado() {
   const badge = document.getElementById("statusBadge");
   if (!badge) return;
-  
+
   const ahora = new Date();
   const dia = ahora.getDay(); // 0 = Domingo, 1 = Lunes, ..., 6 = Sábado
   const horaDecimal = ahora.getHours() + ahora.getMinutes() / 60;
-  
+
   const esDiaLaboral = dia >= 1 && dia <= 6;
-  const enHorario = horaDecimal >= 8.5 && horaDecimal < 17; // 8:30 AM a 5:00 PM
+  const enHorario = horaDecimal >= 9 && horaDecimal < 17; // 9:00 AM a 5:00 PM
 
   if (esDiaLaboral && enHorario) {
     badge.className = "abierto";
