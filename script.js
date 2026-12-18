@@ -17,6 +17,7 @@ let modoActual = localStorage.getItem("modo_rb") || "minorista";
 let categoriaActual = "Todos";
 let busqueda = "";
 let temaActual = localStorage.getItem("tema_rb") || "light";
+let productoModalActual = null;
 
 // Aplicar tema guardado al cargar
 document.documentElement.setAttribute("data-theme", temaActual);
@@ -68,7 +69,8 @@ async function cargarProductos() {
     init();
   } catch (error) {
     console.error("Error cargando productos:", error);
-    document.getElementById("grid").innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--red);padding:40px;">Error al cargar el catálogo. Verifica tu conexión.</p>`;
+    const grid = document.getElementById("grid");
+    if (grid) grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--red);padding:40px;">Error al cargar el catálogo. Verifica tu conexión.</p>`;
   }
 }
 
@@ -85,7 +87,8 @@ async function cargarPortada() {
     `).join("");
     iniciarAutoCarrusel();
   } catch (e) {
-    document.getElementById("heroSlides").innerHTML = `
+    const cont = document.getElementById("heroSlides");
+    if (cont) cont.innerHTML = `
       <div class="hero-slide">
         <div class="hero-slide-content" style="display:flex;">
           <h1>Richardo Brito</h1>
@@ -96,7 +99,7 @@ async function cargarPortada() {
 }
 
 // ============================
-// AUTO-CARRUSEL DE PORTADAS
+// AUTO-CARRUSEL DE PORTADAS (cada 5s, loop infinito)
 // ============================
 let heroAutoTimer = null;
 let heroPausado = false;
@@ -120,7 +123,7 @@ function iniciarAutoCarrusel() {
       left: siguiente * ancho,
       behavior: "smooth"
     });
-  }, 5000); // cambia cada 5 segundos
+  }, 5000);
 }
 
 function pausarAutoCarrusel() {
@@ -141,8 +144,11 @@ document.addEventListener("DOMContentLoaded", () => {
 // 2. INICIALIZACIÓN DE UI
 // ============================
 function init() {
-  document.getElementById("btnMinorista").classList.toggle("active", modoActual === "minorista");
-  document.getElementById("btnMayorista").classList.toggle("active", modoActual === "mayorista");
+  const btnMin = document.getElementById("btnMinorista");
+  const btnMay = document.getElementById("btnMayorista");
+  if (btnMin) btnMin.classList.toggle("active", modoActual === "minorista");
+  if (btnMay) btnMay.classList.toggle("active", modoActual === "mayorista");
+
   actualizarContactoUI();
   actualizarIconoTema();
   cargarPortada();
@@ -172,12 +178,20 @@ function cambiarModo(modo) {
   modoActual = modo;
   guardar();
 
-  document.getElementById("btnMinorista").classList.toggle("active", modo === "minorista");
-  document.getElementById("btnMayorista").classList.toggle("active", modo === "mayorista");
-  actualizarContactoUI();
+  const btnMin = document.getElementById("btnMinorista");
+  const btnMay = document.getElementById("btnMayorista");
+  if (btnMin) btnMin.classList.toggle("active", modo === "minorista");
+  if (btnMay) btnMay.classList.toggle("active", modo === "mayorista");
 
+  actualizarContactoUI();
   renderProductos();
   renderCarrito();
+
+  // Si el modal está abierto, actualizar el precio
+  if (productoModalActual) {
+    const mp = document.getElementById("modalPrecio");
+    if (mp) mp.textContent = `${MONEDA}${precioDe(productoModalActual).toFixed(2)}`;
+  }
 }
 
 function actualizarContactoUI() {
@@ -227,10 +241,13 @@ function renderProductos() {
 
   grid.innerHTML = filtrados.map(p => `
     <div class="card">
-      <img src="${esc(p.img)}" alt="${esc(p.nombre)}" loading="lazy" onerror="this.src='https://placehold.co/400x300/eee/999?text=Sin+Imagen'">
+      <img src="${esc(p.img)}" alt="${esc(p.nombre)}" loading="lazy"
+           onclick="abrirModalProducto(${p.id})"
+           style="cursor:pointer"
+           onerror="this.src='https://placehold.co/400x300/eee/999?text=Sin+Imagen'">
       <div class="card-body">
         <div class="card-cat">${esc(p.cat)}</div>
-        <div class="card-title">${esc(p.nombre)}</div>
+        <div class="card-title" onclick="abrirModalProducto(${p.id})" style="cursor:pointer">${esc(p.nombre)}</div>
         <div class="card-desc">${esc(p.descripcion)}</div>
         <div class="card-price">${MONEDA}${precioDe(p).toFixed(2)}</div>
         <button class="add-btn" onclick="agregarCarrito(${p.id}, this)">
@@ -243,7 +260,57 @@ function renderProductos() {
 }
 
 // ============================
-// 5. CARRITO
+// 5. MODAL DE PRODUCTO
+// ============================
+function abrirModalProducto(id) {
+  const prod = productos.find(p => p.id === id);
+  if (!prod) return;
+  productoModalActual = prod;
+
+  const img = document.getElementById("modalImg");
+  if (img) {
+    img.src = prod.img;
+    img.alt = prod.nombre;
+    img.onerror = () => { img.src = 'https://placehold.co/600x600/eee/999?text=Sin+Imagen'; };
+  }
+  const cat = document.getElementById("modalCat"); if (cat) cat.textContent = prod.cat;
+  const nom = document.getElementById("modalNombre"); if (nom) nom.textContent = prod.nombre;
+  const desc = document.getElementById("modalDesc"); if (desc) desc.textContent = prod.descripcion;
+  const prec = document.getElementById("modalPrecio"); if (prec) prec.textContent = `${MONEDA}${precioDe(prod).toFixed(2)}`;
+
+  const modal = document.getElementById("productModal");
+  if (modal) modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function cerrarModalProducto() {
+  const modal = document.getElementById("productModal");
+  if (modal) modal.classList.remove("open");
+  document.body.style.overflow = "";
+  productoModalActual = null;
+}
+
+function agregarDesdeModal() {
+  if (!productoModalActual) return;
+  agregarCarrito(productoModalActual.id, null);
+  cerrarModalProducto();
+  // Abrir carrito automáticamente para que vea que se agregó
+  toggleCart();
+}
+
+// Cerrar modal al hacer clic en el fondo
+document.addEventListener("click", e => {
+  const modal = document.getElementById("productModal");
+  if (modal && e.target === modal) cerrarModalProducto();
+});
+
+// Cerrar con tecla ESC
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") cerrarModalProducto();
+});
+
+// ============================
+// 6. CARRITO
 // ============================
 function agregarCarrito(id, btn) {
   const prod = productos.find(p => p.id === id);
@@ -305,8 +372,8 @@ function renderCarrito() {
 
   if (carrito.length === 0) {
     cont.innerHTML = `<div class="empty">Tu carrito está vacío <br><a href="#productos" class="empty-btn" onclick="toggleCart()">Seguir comprando</a></div>`;
-    document.getElementById("total").textContent = `${MONEDA}0.00`;
-    document.getElementById("checkoutBtn").disabled = true;
+    const total = document.getElementById("total"); if (total) total.textContent = `${MONEDA}0.00`;
+    const cb = document.getElementById("checkoutBtn"); if (cb) cb.disabled = true;
     return;
   }
 
@@ -330,8 +397,8 @@ function renderCarrito() {
   `).join("");
 
   const total = carrito.reduce((s, i) => s + i.precio * i.cantidad, 0);
-  document.getElementById("total").textContent = `${MONEDA}${total.toFixed(2)}`;
-  document.getElementById("checkoutBtn").disabled = false;
+  const totalEl = document.getElementById("total"); if (totalEl) totalEl.textContent = `${MONEDA}${total.toFixed(2)}`;
+  const cb = document.getElementById("checkoutBtn"); if (cb) cb.disabled = false;
 }
 
 function guardar() {
@@ -340,7 +407,7 @@ function guardar() {
 }
 
 // ============================
-// 6. WHATSAPP
+// 7. WHATSAPP
 // ============================
 function sendWhatsApp() {
   if (carrito.length === 0) return;
@@ -363,11 +430,13 @@ function sendWhatsApp() {
 }
 
 // ============================
-// 7. UI GENERAL (Menú, Buscador, Carrito)
+// 8. UI GENERAL (Menú, Buscador, Carrito)
 // ============================
 function toggleCart() {
-  document.getElementById("cartPanel").classList.toggle("open");
-  document.getElementById("overlay").classList.toggle("open");
+  const panel = document.getElementById("cartPanel");
+  const overlay = document.getElementById("overlay");
+  if (panel) panel.classList.toggle("open");
+  if (overlay) overlay.classList.toggle("open");
 }
 
 function toggleMenu() {
@@ -385,7 +454,7 @@ if (searchInput) {
 }
 
 // ============================
-// 8. ESTADO ABIERTO / CERRADO
+// 9. ESTADO ABIERTO / CERRADO
 // ============================
 function actualizarEstado() {
   const badge = document.getElementById("statusBadge");
