@@ -4,87 +4,75 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Richardo Brito | Catálogo Online</title>
-  <!-- Enlazamos el CSS -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- HEADER -->
-  <header>
-    <div class="header-logo">
-      <!-- Reemplaza logo.png por el nombre real de tu logo -->
-      <img src="logo.png" alt="Richardo Brito" onerror="this.style.display='none'">
-    </div>
-    
-    <nav>
-      <a href="#productos">Productos</a>
-      <a href="#nosotros">Nosotros</a>
-      <a href="#contacto">Contacto</a>
+  <!-- HEADER / NAV -->
+  <header class="app-header">
+    <nav class="navbar">
+      <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menú">
+        <svg class="icon" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <div class="header-logo">
+        <img src="logo.png" alt="Richardo Brito" onerror="this.style.display='none'">
+        <span class="brand-name">Richardo Brito</span>
+      </div>
+
+      <div class="header-actions">
+        <div class="search-bar">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="search" placeholder="Buscar productos...">
+        </div>
+
+        <button class="icon-btn" onclick="toggleCart()" aria-label="Carrito">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
     </nav>
-
-    <!-- Buscador de escritorio -->
-    <div class="search-bar">
-      <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="text" id="search" placeholder="Buscar productos...">
-    </div>
-
-    <!-- Botón carrito -->
-    <button class="cart-btn" onclick="toggleCart()">
-      <svg class="icon" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
-      <span class="txt">Carrito</span>
-      <span class="cart-count" id="cartCount">0</span>
-    </button>
-
-    <!-- Botón menú móvil -->
-    <button class="menu-toggle" onclick="toggleMenu()">
-      <svg class="icon icon-lg" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
   </header>
 
-  <!-- Menú móvil desplegable -->
+  <!-- MENÚ MÓVIL -->
   <div class="mobile-menu" id="mobileMenu">
     <a href="#productos" onclick="toggleMenu()">Productos</a>
     <a href="#nosotros" onclick="toggleMenu()">Nosotros</a>
     <a href="#contacto" onclick="toggleMenu()">Contacto</a>
-    <div class="mobile-search-bar">
-      <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="text" id="search-mobile" placeholder="Buscar productos...">
-    </div>
   </div>
 
-  <!-- HERO -->
-  <section class="hero">
-    <h1>RICHARDO BRITO</h1>
-    <p>Electrodomésticos · Ropa · Accesorios · Aseo · Juguetes</p>
-    <div class="mode-switcher">
-      <div class="mode-toggle">
-        <button class="mode-btn active" id="btnMinorista" onclick="cambiarModo('minorista')">
-          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          Minorista
-        </button>
-        <button class="mode-btn" id="btnMayorista" onclick="cambiarModo('mayorista')">
-          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
-          Mayorista
-        </button>
-      </div>
-    </div>
+  <!-- HERO / PORTADA -->
+  <section class="hero" id="hero">
+    <div class="hero-slides" id="heroSlides"></div>
   </section>
+
+  <!-- SELECTOR DE MODO -->
+  <div class="mode-switcher">
+    <div class="mode-toggle">
+      <button class="mode-btn active" id="btnMinorista" onclick="cambiarModo('minorista')">Minorista</button>
+      <button class="mode-btn" id="btnMayorista" onclick="cambiarModo('mayorista')">Mayorista</button>
+    </div>
+  </div>
 
   <!-- INFO BANNER -->
   <div class="info-banner">
     <div>
       <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      <span><strong>Horario:</strong> Lunes a Sábado · 8:30 AM – 5:00 PM</span>
+      <span><strong>Horario:</strong> Lunes a Sábado · 9:00 AM – 5:00 PM</span>
     </div>
     <div id="statusBadge"><span class="dot"></span> Verificando...</div>
   </div>
 
-  <!-- CATEGORÍAS Y PRODUCTOS -->
-  <div class="categories" id="categories"></div>
-  <div class="container" id="productos">
-    <!-- Aquí JS inyectará los productos -->
+  <!-- CATEGORÍAS -->
+  <section class="categories-section">
+    <div class="categories" id="categories"></div>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section class="section productos" id="productos">
+    <h2>Productos</h2>
     <div class="grid" id="grid"></div>
-  </div>
+  </section>
 
   <!-- SOBRE NOSOTROS -->
   <section class="section" id="nosotros">
@@ -92,13 +80,10 @@
     <p class="section-intro">Somos un negocio local comprometido con ofrecer productos de calidad a las familias de Sancti Spíritus y toda Cuba.</p>
     <div class="about">
       <div class="about-text">
-        <p>En <strong>Richardo Brito</strong> nos dedicamos a la venta de electrodomésticos, ropa, accesorios, artículos de aseo, juguetes y mucho más. Nuestro objetivo es que cada cliente encuentre todo lo que necesita en un solo lugar.</p>
-        <p>Ofrecemos precios <strong>minoristas</strong> para el cliente individual y precios <strong>mayoristas</strong> para revendedores. Cambia el modo según tu necesidad desde el botón superior.</p>
+        <p>En <strong>Richardo Brito</strong> nos dedicamos a la venta de electrodomésticos, ropa, accesorios, artículos de aseo, juguetes y mucho más.</p>
         <ul>
           <li><span class="check"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Productos de calidad garantizada</li>
           <li><span class="check"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Atención personalizada por WhatsApp</li>
-          <li><span class="check"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Precios minoristas y mayoristas</li>
-          <li><span class="check"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Ubicados en el corazón del Boulevard</li>
         </ul>
       </div>
       <div class="about-img">
@@ -108,55 +93,64 @@
   </section>
 
   <!-- CONTACTO -->
-  <section class="section" id="contacto" style="background: var(--black-soft); max-width: 100%;">
-    <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
-      <h2>Contáctanos</h2>
-      <p class="section-intro">Escríbenos por cualquiera de nuestros canales. Estamos disponibles de lunes a sábado.</p>
-      <div class="contact-grid">
-        <div class="contact-cards">
-          <a class="contact-card wa" id="waContact" href="https://wa.me/5359371917" target="_blank">
-            <div class="contact-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            </div>
-            <div>
-              <h4 id="waLabel">WhatsApp · Minorista</h4>
-              <p id="waNumber">+53 59371917</p>
-              <small>Respuesta rápida en horario laboral</small>
-            </div>
-          </a>
-          <a class="contact-card" href="mailto:contacto@richardobrito.com">
-            <div class="contact-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
-            </div>
-            <div>
-              <h4>Correo electrónico</h4>
-              <p>contacto@richardobrito.com</p>
-              <small>Consultas y pedidos especiales</small>
-            </div>
-          </a>
-          <div class="contact-card">
-            <div class="contact-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            </div>
-            <div>
-              <h4>Horario de atención</h4>
-              <p>Lunes a Sábado</p>
-              <small>8:30 AM – 5:00 PM</small>
-            </div>
+  <section class="section" id="contacto">
+    <h2>Contáctanos</h2>
+    <div class="contact-grid">
+      <div class="contact-cards">
+        <a class="contact-card wa" id="waContact" href="https://wa.me/5359371917" target="_blank">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           </div>
-        </div>
-        <div class="map-wrapper">
-          <iframe src="https://www.google.com/maps?q=Boulevard%2C%20Sancti%20Sp%C3%ADritus%2C%20Cuba&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-        </div>
+          <div>
+            <h4 id="waLabel">WhatsApp · Minorista</h4>
+            <p id="waNumber">+53 59371917</p>
+            <small>Respuesta rápida en horario laboral</small>
+          </div>
+        </a>
+        <a class="contact-card" href="mailto:contacto@richardobrito.com">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+          </div>
+          <div>
+            <h4>Correo electrónico</h4>
+            <p>contacto@richardobrito.com</p>
+          </div>
+        </a>
+      </div>
+      <div class="map-wrapper">
+        <iframe src="https://www.google.com/maps?q=Boulevard%2C%20Sancti%20Sp%C3%ADritus%2C%20Cuba&output=embed" loading="lazy"></iframe>
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer>
-    <p><strong>RICHARDO BRITO</strong> ·</p>
-    <p style="margin-top:6px;">© 2025 Todos los derechos reservados</p>
+  <footer class="footer">
+    <p><strong>RICHARDO BRITO</strong> · © 2025 Todos los derechos reservados</p>
   </footer>
+
+  <!-- BARRA INFERIOR (estilo app) -->
+  <nav class="bottom-nav">
+    <a href="#productos" class="bottom-nav-item active">
+      <svg class="icon" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Inicio</span>
+    </a>
+    <a href="#categorias" class="bottom-nav-item">
+      <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      <span>Categorías</span>
+    </a>
+    <a href="#" class="bottom-nav-item" onclick="toggleCart(); return false;">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+      <span>Carrito</span>
+    </a>
+    <a href="#contacto" class="bottom-nav-item">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>Contacto</span>
+    </a>
+    <button class="bottom-nav-item theme-btn" onclick="toggleTheme()" aria-label="Cambiar tema">
+      <svg class="icon" id="themeIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <span>Tema</span>
+    </button>
+  </nav>
 
   <!-- CARRITO -->
   <div class="overlay" id="overlay" onclick="toggleCart()"></div>
@@ -183,7 +177,6 @@
     </div>
   </aside>
 
-  <!-- Enlazamos el JS -->
   <script src="script.js"></script>
 </body>
 </html>
