@@ -7,6 +7,7 @@ const CONFIG = {
 };
 
 const MONEDA = "USD $";
+let tasaCup = 980; // Valor por defecto si config.json falla
 
 // ============================
 // ESTADO GLOBAL
@@ -24,6 +25,9 @@ document.documentElement.setAttribute("data-theme", temaActual);
 
 // Helper: Escapar HTML para evitar XSS
 const esc = (str) => String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Helper: Formatear CUP con separador de miles
+const fmtCup = (usd) => Math.round(usd * tasaCup).toLocaleString('es-CU');
 
 // ============================
 // ICONOS SVG DE CATEGORÍAS
@@ -59,7 +63,7 @@ function actualizarIconoTema() {
 }
 
 // ============================
-// 1. CARGAR PRODUCTOS Y PORTADA
+// 1. CARGAR PRODUCTOS, PORTADA Y CONFIG
 // ============================
 async function cargarProductos() {
   try {
@@ -92,14 +96,27 @@ async function cargarPortada() {
       <div class="hero-slide">
         <div class="hero-slide-content" style="display:flex;">
           <h1>Richardo Brito</h1>
-          <p>Catálogo online · Electrodomésticos, ropa, accesorios y más.</p>
+          <p>Catálogo online · Electrónica, accesorios y más.</p>
         </div>
       </div>`;
   }
 }
 
+async function cargarConfig() {
+  try {
+    const r = await fetch('config.json');
+    if (!r.ok) throw new Error("No config");
+    const data = await r.json();
+    if (typeof data.tasaCup === "number" && data.tasaCup > 0) {
+      tasaCup = data.tasaCup;
+    }
+  } catch (e) {
+    console.warn("No se pudo cargar config.json, usando tasa por defecto:", tasaCup);
+  }
+}
+
 // ============================
-// AUTO-CARRUSEL DE PORTADAS (cada 5s, loop infinito)
+// AUTO-CARRUSEL DE PORTADAS
 // ============================
 let heroAutoTimer = null;
 let heroPausado = false;
@@ -107,22 +124,15 @@ let heroPausado = false;
 function iniciarAutoCarrusel() {
   const cont = document.getElementById("heroSlides");
   if (!cont) return;
-
   if (heroAutoTimer) clearInterval(heroAutoTimer);
-
   heroAutoTimer = setInterval(() => {
     if (heroPausado) return;
     const slides = cont.querySelectorAll(".hero-slide");
     if (slides.length < 2) return;
-
     const ancho = cont.clientWidth;
     const actual = Math.round(cont.scrollLeft / ancho);
     const siguiente = (actual + 1) % slides.length;
-
-    cont.scrollTo({
-      left: siguiente * ancho,
-      behavior: "smooth"
-    });
+    cont.scrollTo({ left: siguiente * ancho, behavior: "smooth" });
   }, 5000);
 }
 
@@ -143,7 +153,8 @@ document.addEventListener("DOMContentLoaded", () => {
 // ============================
 // 2. INICIALIZACIÓN DE UI
 // ============================
-function init() {
+async function init() {
+  await cargarConfig(); // ← Cargar tasa antes de renderizar
   const btnMin = document.getElementById("btnMinorista");
   const btnMay = document.getElementById("btnMayorista");
   if (btnMin) btnMin.classList.toggle("active", modoActual === "minorista");
@@ -169,28 +180,22 @@ function precioDe(p) {
 // ============================
 function cambiarModo(modo) {
   if (modo === modoActual) return;
-
   if (carrito.length > 0) {
     if (!confirm("Cambiar de modo vaciará el carrito actual. ¿Continuar?")) return;
   }
-
   carrito = [];
   modoActual = modo;
   guardar();
-
   const btnMin = document.getElementById("btnMinorista");
   const btnMay = document.getElementById("btnMayorista");
   if (btnMin) btnMin.classList.toggle("active", modo === "minorista");
   if (btnMay) btnMay.classList.toggle("active", modo === "mayorista");
-
   actualizarContactoUI();
   renderProductos();
   renderCarrito();
-
-  // Si el modal está abierto, actualizar el precio
   if (productoModalActual) {
     const mp = document.getElementById("modalPrecio");
-    if (mp) mp.textContent = `${MONEDA}${precioDe(productoModalActual).toFixed(2)}`;
+    if (mp) mp.innerHTML = `${MONEDA}${precioDe(productoModalActual).toFixed(2)}<span class="modal-price-cup">≈ ${fmtCup(precioDe(productoModalActual))} CUP</span>`;
   }
 }
 
@@ -239,7 +244,9 @@ function renderProductos() {
     return;
   }
 
-  grid.innerHTML = filtrados.map(p => `
+  grid.innerHTML = filtrados.map(p => {
+    const precio = precioDe(p);
+    return `
     <div class="card">
       <img src="${esc(p.img)}" alt="${esc(p.nombre)}" loading="lazy"
            onclick="abrirModalProducto(${p.id})"
@@ -249,14 +256,15 @@ function renderProductos() {
         <div class="card-cat">${esc(p.cat)}</div>
         <div class="card-title" onclick="abrirModalProducto(${p.id})" style="cursor:pointer">${esc(p.nombre)}</div>
         <div class="card-desc">${esc(p.descripcion)}</div>
-        <div class="card-price">${MONEDA}${precioDe(p).toFixed(2)}</div>
+        <div class="card-price">${MONEDA}${precio.toFixed(2)}</div>
+        <div class="card-price-cup">≈ ${fmtCup(precio)} CUP</div>
         <button class="add-btn" onclick="agregarCarrito(${p.id}, this)">
           <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           Agregar
         </button>
       </div>
     </div>
-  `).join("");
+  `}).join("");
 }
 
 // ============================
@@ -266,7 +274,6 @@ function abrirModalProducto(id) {
   const prod = productos.find(p => p.id === id);
   if (!prod) return;
   productoModalActual = prod;
-
   const img = document.getElementById("modalImg");
   if (img) {
     img.src = prod.img;
@@ -276,8 +283,10 @@ function abrirModalProducto(id) {
   const cat = document.getElementById("modalCat"); if (cat) cat.textContent = prod.cat;
   const nom = document.getElementById("modalNombre"); if (nom) nom.textContent = prod.nombre;
   const desc = document.getElementById("modalDesc"); if (desc) desc.textContent = prod.descripcion;
-  const prec = document.getElementById("modalPrecio"); if (prec) prec.textContent = `${MONEDA}${precioDe(prod).toFixed(2)}`;
-
+  const prec = document.getElementById("modalPrecio");
+  if (prec) {
+    prec.innerHTML = `${MONEDA}${precioDe(prod).toFixed(2)}<span class="modal-price-cup">≈ ${fmtCup(precioDe(prod))} CUP</span>`;
+  }
   const modal = document.getElementById("productModal");
   if (modal) modal.classList.add("open");
   document.body.style.overflow = "hidden";
@@ -294,17 +303,14 @@ function agregarDesdeModal() {
   if (!productoModalActual) return;
   agregarCarrito(productoModalActual.id, null);
   cerrarModalProducto();
-  // Abrir carrito automáticamente para que vea que se agregó
   toggleCart();
 }
 
-// Cerrar modal al hacer clic en el fondo
 document.addEventListener("click", e => {
   const modal = document.getElementById("productModal");
   if (modal && e.target === modal) cerrarModalProducto();
 });
 
-// Cerrar con tecla ESC
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") cerrarModalProducto();
 });
@@ -315,10 +321,8 @@ document.addEventListener("keydown", e => {
 function agregarCarrito(id, btn) {
   const prod = productos.find(p => p.id === id);
   if (!prod) return;
-
   const precioActual = precioDe(prod);
   const existe = carrito.find(i => i.id === id && i.modo === modoActual);
-
   if (existe) {
     existe.cantidad++;
   } else {
@@ -334,7 +338,6 @@ function agregarCarrito(id, btn) {
   }
   guardar();
   renderCarrito();
-
   if (btn) {
     const htmlOriginal = btn.innerHTML;
     btn.innerHTML = `<svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Agregado`;
@@ -372,7 +375,7 @@ function renderCarrito() {
 
   if (carrito.length === 0) {
     cont.innerHTML = `<div class="empty">Tu carrito está vacío <br><a href="#productos" class="empty-btn" onclick="toggleCart()">Seguir comprando</a></div>`;
-    const total = document.getElementById("total"); if (total) total.textContent = `${MONEDA}0.00`;
+    const total = document.getElementById("total"); if (total) total.innerHTML = `${MONEDA}0.00`;
     const cb = document.getElementById("checkoutBtn"); if (cb) cb.disabled = true;
     return;
   }
@@ -383,6 +386,7 @@ function renderCarrito() {
       <div class="cart-item-info">
         <h4>${esc(i.nombre)} <span class="badge-modo">${i.modo}</span></h4>
         <p>${MONEDA}${i.precio.toFixed(2)} c/u</p>
+        <p class="cart-price-cup">≈ ${fmtCup(i.precio)} CUP c/u</p>
         <div class="qty-controls">
           <button class="qty-btn" onclick="cambiarCantidad(${i.id}, '${i.modo}', -1)">−</button>
           <span>${i.cantidad}</span>
@@ -397,7 +401,10 @@ function renderCarrito() {
   `).join("");
 
   const total = carrito.reduce((s, i) => s + i.precio * i.cantidad, 0);
-  const totalEl = document.getElementById("total"); if (totalEl) totalEl.textContent = `${MONEDA}${total.toFixed(2)}`;
+  const totalEl = document.getElementById("total");
+  if (totalEl) {
+    totalEl.innerHTML = `${MONEDA}${total.toFixed(2)}<span class="total-cup">≈ ${fmtCup(total)} CUP</span>`;
+  }
   const cb = document.getElementById("checkoutBtn"); if (cb) cb.disabled = false;
 }
 
@@ -411,26 +418,22 @@ function guardar() {
 // ============================
 function sendWhatsApp() {
   if (carrito.length === 0) return;
-
   const numero = CONFIG[modoActual].whatsapp;
   const modoTexto = modoActual.toUpperCase();
   let mensaje = `🛒 *NUEVO PEDIDO · ${modoTexto}*\n\n`;
   let total = 0;
-
   carrito.forEach((i, idx) => {
     const subtotal = i.precio * i.cantidad;
     total += subtotal;
-    mensaje += `${idx + 1}. ${i.nombre}\n   ${i.cantidad} x ${MONEDA}${i.precio.toFixed(2)} = ${MONEDA}${subtotal.toFixed(2)}\n\n`;
+    mensaje += `${idx + 1}. ${i.nombre}\n   ${i.cantidad} x ${MONEDA}${i.precio.toFixed(2)} = ${MONEDA}${subtotal.toFixed(2)}\n   ≈ ${fmtCup(subtotal)} CUP\n\n`;
   });
-
-  mensaje += `━━━━━━━━━━━━━━━\n*TOTAL: ${MONEDA}${total.toFixed(2)}*\n\nGracias por su compra 🙌`;
-
+  mensaje += `━━━━━━━━━━━━━━━\n*TOTAL: ${MONEDA}${total.toFixed(2)}*\n*≈ ${fmtCup(total)} CUP*\n\nGracias por su compra 🙌`;
   const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
   window.open(url, "_blank");
 }
 
 // ============================
-// 8. UI GENERAL (Menú, Buscador, Carrito)
+// 8. UI GENERAL
 // ============================
 function toggleCart() {
   const panel = document.getElementById("cartPanel");
@@ -444,7 +447,6 @@ function toggleMenu() {
   if (m) m.classList.toggle("open");
 }
 
-// Buscador escritorio
 const searchInput = document.getElementById("search");
 if (searchInput) {
   searchInput.addEventListener("input", e => {
@@ -459,14 +461,11 @@ if (searchInput) {
 function actualizarEstado() {
   const badge = document.getElementById("statusBadge");
   if (!badge) return;
-
   const ahora = new Date();
-  const dia = ahora.getDay(); // 0 = Domingo, 1 = Lunes, ..., 6 = Sábado
+  const dia = ahora.getDay();
   const horaDecimal = ahora.getHours() + ahora.getMinutes() / 60;
-
   const esDiaLaboral = dia >= 1 && dia <= 6;
-  const enHorario = horaDecimal >= 9 && horaDecimal < 17; // 9:00 AM a 5:00 PM
-
+  const enHorario = horaDecimal >= 9 && horaDecimal < 17;
   if (esDiaLaboral && enHorario) {
     badge.className = "abierto";
     badge.innerHTML = `<span class="dot"></span> Abierto ahora`;
