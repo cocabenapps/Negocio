@@ -1,0 +1,16 @@
+{
+  "portada": [
+    {
+      "id": 1,
+      "img": "portada-1.jpg",
+      "titulo": "Impulsa tu pasión",
+      "subtitulo": "Calzado de alto rendimiento para cada entrenamiento."
+    },
+    {
+      "id": 2,
+      "img": "portada-2.jpg",
+      "titulo": "Tecnología a tu alcance",
+      "subtitulo": "Los mejores gadgets para tu día a día."
+    }
+  ]
+}
