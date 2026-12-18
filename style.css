@@ -27,7 +27,12 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
 html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--text); transition: background 0.3s, color 0.3s; padding-bottom: 80px; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+  padding-bottom: 80px; /* espacio para la barra inferior */
+}
 
 .icon { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 .icon-sm { width: 16px; height: 16px; }
@@ -59,6 +64,7 @@ body { background: var(--bg); color: var(--text); transition: background 0.3s, c
 }
 .search-bar:focus-within { border-color: var(--gold); }
 .search-bar input { border: none; background: none; outline: none; flex: 1; font-size: 0.9rem; color: var(--text); }
+.search-bar input::placeholder { color: var(--text-muted); }
 
 .icon-btn {
   position: relative; background: var(--bg); border: 1px solid var(--border);
@@ -73,6 +79,7 @@ body { background: var(--bg); color: var(--text); transition: background 0.3s, c
   font-size: 0.7rem; font-weight: 700;
   min-width: 18px; height: 18px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
+  padding: 0 4px;
 }
 
 /* MENÚ MÓVIL */
@@ -84,6 +91,7 @@ body { background: var(--bg); color: var(--text); transition: background 0.3s, c
 }
 .mobile-menu.open { display: flex; }
 .mobile-menu a { color: var(--text); text-decoration: none; font-weight: 600; padding: 5px 0; }
+.mobile-menu a:hover { color: var(--gold-dark); }
 
 /* ==================== HERO ==================== */
 .hero {
@@ -100,15 +108,12 @@ body { background: var(--bg); color: var(--text); transition: background 0.3s, c
   aspect-ratio: 16 / 9; background: var(--bg-card);
   box-shadow: var(--shadow);
 }
-.hero-slide img { width: 100%; height: 100%; object-fit: cover; }
-.hero-slide-content {
-  position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgba(0,0,0,0.65), transparent 65%);
-  display: flex; flex-direction: column; justify-content: center;
-  padding: 30px; color: white;
+.hero-slide img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
 }
-.hero-slide-content h1 { font-size: 1.8rem; margin-bottom: 8px; }
-.hero-slide-content p { font-size: 0.95rem; max-width: 300px; opacity: 0.9; }
+.hero-slide-content {
+  display: none; /* Oculto: tus portadas ya traen el texto integrado */
+}
 
 /* ==================== SELECTOR MODO ==================== */
 .mode-switcher { display: flex; justify-content: center; margin: 25px 0; }
@@ -121,6 +126,7 @@ body { background: var(--bg); color: var(--text); transition: background 0.3s, c
   color: var(--text-muted); font-weight: 700; font-size: 0.85rem;
   cursor: pointer; transition: 0.25s; text-transform: uppercase; letter-spacing: 1px;
 }
+.mode-btn:hover { color: var(--gold-dark); }
 .mode-btn.active { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #000; }
 
 /* ==================== INFO BANNER ==================== */
@@ -159,12 +165,12 @@ body { background: var(--bg); color: var(--text); transition: background 0.3s, c
 }
 .cat-chip:hover { border-color: var(--gold); transform: translateY(-2px); }
 .cat-chip.active { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #000; border-color: var(--gold); }
-.cat-chip svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; }
+.cat-chip svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ==================== PRODUCTOS ==================== */
 .section { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
 .section h2 { font-size: 1.5rem; margin-bottom: 20px; color: var(--text); text-align: center; }
-.section-intro { text-align: center; color: var(--text-muted); max-width: 700px; margin: 0 auto 30px; }
+.section-intro { text-align: center; color: var(--text-muted); max-width: 700px; margin: 0 auto 30px; line-height: 1.6; }
 
 .grid {
   display: grid;
@@ -222,11 +228,11 @@ body { background: var(--bg); color: var(--text); transition: background 0.3s, c
 }
 .contact-icon svg { width: 22px; height: 22px; }
 .contact-card.wa .contact-icon { color: #16a34a; border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.1); }
-.contact-card h4 { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+.contact-card h4 { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
 .contact-card p { font-size: 0.95rem; font-weight: 600; margin-top: 2px; color: var(--gold-dark); }
-.contact-card small { font-size: 0.8rem; color: var(--text-muted); }
+.contact-card small { font-size: 0.8rem; color: var(--text-muted); font-weight: 400; }
 
-.map-wrapper { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); min-height: 280px; }
+.map-wrapper { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); min-height: 280px; box-shadow: var(--shadow); }
 .map-wrapper iframe { width: 100%; height: 100%; border: 0; display: block; }
 
 /* ==================== FOOTER ==================== */
@@ -299,8 +305,7 @@ body { background: var(--bg); color: var(--text); transition: background 0.3s, c
   .search-bar { display: none; }
   .menu-toggle { display: block; }
   .brand-name { display: none; }
-  .hero-slide { aspect-ratio: 4 / 3; }
-  .hero-slide-content h1 { font-size: 1.3rem; }
-  .hero-slide-content p { font-size: 0.85rem; }
+  .hero-slide { aspect-ratio: 16 / 9; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .bottom-nav-item { font-size: 0.65rem; padding: 6px 8px; }
 }
