@@ -83,6 +83,7 @@ async function cargarPortada() {
         <img src="${esc(s.img)}" alt="${esc(s.titulo || 'Portada')}" onerror="this.style.display='none'">
       </a>
     `).join("");
+    iniciarAutoCarrusel();
   } catch (e) {
     document.getElementById("heroSlides").innerHTML = `
       <div class="hero-slide">
@@ -93,6 +94,48 @@ async function cargarPortada() {
       </div>`;
   }
 }
+
+// ============================
+// AUTO-CARRUSEL DE PORTADAS
+// ============================
+let heroAutoTimer = null;
+let heroPausado = false;
+
+function iniciarAutoCarrusel() {
+  const cont = document.getElementById("heroSlides");
+  if (!cont) return;
+
+  if (heroAutoTimer) clearInterval(heroAutoTimer);
+
+  heroAutoTimer = setInterval(() => {
+    if (heroPausado) return;
+    const slides = cont.querySelectorAll(".hero-slide");
+    if (slides.length < 2) return;
+
+    const ancho = cont.clientWidth;
+    const actual = Math.round(cont.scrollLeft / ancho);
+    const siguiente = (actual + 1) % slides.length;
+
+    cont.scrollTo({
+      left: siguiente * ancho,
+      behavior: "smooth"
+    });
+  }, 5000); // cambia cada 5 segundos
+}
+
+function pausarAutoCarrusel() {
+  heroPausado = true;
+  clearTimeout(window._heroReanudar);
+  window._heroReanudar = setTimeout(() => { heroPausado = false; }, 8000);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const cont = document.getElementById("heroSlides");
+  if (!cont) return;
+  cont.addEventListener("touchstart", pausarAutoCarrusel, { passive: true });
+  cont.addEventListener("mousedown", pausarAutoCarrusel);
+  cont.addEventListener("wheel", pausarAutoCarrusel, { passive: true });
+});
 
 // ============================
 // 2. INICIALIZACIÓN DE UI
