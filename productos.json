@@ -38,7 +38,7 @@
   {
     "id": 5,
     "nombre": "Teléfono Básico FCC A38 Dual SIM",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 28,
     "precioMayor": 22,
     "img": "https://i.postimg.cc/Dz4Yyrgz/telefono-basico-fcc-a38-negro.jpg",
@@ -56,7 +56,7 @@
   {
     "id": 7,
     "nombre": "Smartwatch Ultra 3 (Hiwatch Pro) con 7 Correas",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 35,
     "precioMayor": 28,
     "img": "https://i.postimg.cc/FK0gBDpH/smartwatch-ultra-3-hiwatch-pro.jpg",
@@ -74,7 +74,7 @@
   {
     "id": 9,
     "nombre": "Teléfono Básico King Tec KT108 Dual SIM",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 25,
     "precioMayor": 19,
     "img": "https://i.postimg.cc/KzvkDNH4/telefono-basico-king-tec-kt108.jpg",
@@ -83,7 +83,7 @@
   {
     "id": 10,
     "nombre": "Smartwatch T900 Pro Max L con Pantalla HD 2.0\"",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 30,
     "precioMayor": 24,
     "img": "https://i.postimg.cc/XvxXq5YV/smartwatch-t900-pro-max-l.jpg",
@@ -101,7 +101,7 @@
   {
     "id": 12,
     "nombre": "Smartwatch Laxasfit GT7 Ultra",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 32,
     "precioMayor": 25,
     "img": "https://i.postimg.cc/Zq3tDtXw/smartwatch-laxasfit-gt7-ultra-naranja.jpg",
@@ -155,7 +155,7 @@
   {
     "id": 18,
     "nombre": "Smartwatch GT6 Pro Laxasfit Deportivo",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 30,
     "precioMayor": 24,
     "img": "https://i.postimg.cc/TPGMSHxH/smartwatch-gt6-pro-laxasfit.jpg",
@@ -245,7 +245,7 @@
   {
     "id": 28,
     "nombre": "Reproductor para Auto Kingmox KM-C503OBR",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 30,
     "precioMayor": 24,
     "img": "https://i.postimg.cc/C12fm88r/reproductor-auto-kingmox-km-c503obr.jpg",
@@ -272,7 +272,7 @@
   {
     "id": 31,
     "nombre": "Smartwatch Laxasfit K10 con Soporte para Tarjeta SIM",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 34,
     "precioMayor": 27,
     "img": "https://i.postimg.cc/N05XTb9p/smartwatch-laxasfit-k10.jpg",
@@ -281,7 +281,7 @@
   {
     "id": 32,
     "nombre": "Smartwatch Series 11 S5000 con 7 Correas",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 35,
     "precioMayor": 28,
     "img": "https://i.postimg.cc/L5N4xKGp/smartwatch-series-11-s5000.jpg",
@@ -290,7 +290,7 @@
   {
     "id": 33,
     "nombre": "Reloj Inteligente FCC Modelo S11",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 28,
     "precioMayor": 22,
     "img": "https://i.postimg.cc/Bv93cntK/reloj-inteligente-fcc-s11.jpg",
