@@ -2,7 +2,7 @@
   {
     "id": 1,
     "nombre": "Audífonos Inalámbricos HORA con Estuche de Carga",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 22,
     "precioMayor": 16,
     "img": "https://i.postimg.cc/hPwj7gnR/audifonos-hora-bluetooth-rosa.jpg",
@@ -11,7 +11,7 @@
   {
     "id": 2,
     "nombre": "Audífonos Inalámbricos Pro 5S con Cancelación de Ruido",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 18,
     "precioMayor": 13,
     "img": "https://i.postimg.cc/5yhhbPc9/audifonos-pro-5s-bluetooth-blanco.jpg",
@@ -20,7 +20,7 @@
   {
     "id": 3,
     "nombre": "Turbo Cargador para Auto HORA USB-C 3A con Cable",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 12,
     "precioMayor": 8,
     "img": "https://i.postimg.cc/fRDwdbPP/cargador-auto-hora-usb-c-negro.jpg",
@@ -29,7 +29,7 @@
   {
     "id": 4,
     "nombre": "Mouse Inalámbrico HORA 2.4GHz",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 10,
     "precioMayor": 7,
     "img": "https://i.postimg.cc/zBgm6mMT/mouse-inalambrico-hora-negro.jpg",
@@ -47,7 +47,7 @@
   {
     "id": 6,
     "nombre": "Auriculares QC-10 Bluetooth Sonido 6D",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 15,
     "precioMayor": 11,
     "img": "https://i.postimg.cc/rsVJWxS5/auriculares-qc-10-bluetooth-lila.jpg",
@@ -65,7 +65,7 @@
   {
     "id": 8,
     "nombre": "Audífonos Inalámbricos Stereo con Cancelación de Ruido (ENC)",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 16,
     "precioMayor": 12,
     "img": "https://i.postimg.cc/DZBG9DXX/audifonos-stereo-enc-bluetooth-5.jpg",
@@ -92,7 +92,7 @@
   {
     "id": 11,
     "nombre": "Air Mouse Control Remoto Inalámbrico 2.4G",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 14,
     "precioMayor": 10,
     "img": "https://i.postimg.cc/MGGfy5Lr/air-mouse-control-remoto-negro.jpg",
@@ -110,7 +110,7 @@
   {
     "id": 13,
     "nombre": "Audífonos Inalámbricos Labubu con Estuche de Peluche",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 20,
     "precioMayor": 15,
     "img": "https://i.postimg.cc/KYtwD7gB/audifonos-labubu-bluetooth.jpg",
@@ -119,7 +119,7 @@
   {
     "id": 14,
     "nombre": "Mouse Inalámbrico Jertech Elite JR2 RGB",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 12,
     "precioMayor": 9,
     "img": "https://i.postimg.cc/3wjfvKPf/mouse-inalambrico-jertech-elite-jr2.jpg",
@@ -128,7 +128,7 @@
   {
     "id": 15,
     "nombre": "Cargador GaN 45W HORA con Cable Tipo-C",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 20,
     "precioMayor": 15,
     "img": "https://i.postimg.cc/vBkPRc9Z/cargador-gan-45w-hora-negro.jpg",
@@ -137,7 +137,7 @@
   {
     "id": 16,
     "nombre": "Cargador GaN 20W HORA con Cable Tipo-C",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 14,
     "precioMayor": 10,
     "img": "https://i.postimg.cc/wxktbSdC/cargador-gan-20w-hora-blanco.jpg",
@@ -146,7 +146,7 @@
   {
     "id": 17,
     "nombre": "Cargador GaN 65W HORA con Cable Tipo-C 2m",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 28,
     "precioMayor": 22,
     "img": "https://i.postimg.cc/Qth8QdV4/cargador-gan-65w-hora-cable-2m.jpg",
@@ -164,7 +164,7 @@
   {
     "id": 19,
     "nombre": "Combo Cargador para Auto HORA 2 USB + Cables",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 15,
     "precioMayor": 11,
     "img": "https://i.postimg.cc/wv1pcRgs/combo-cargador-auto-hora-2-usb.jpg",
@@ -173,7 +173,7 @@
   {
     "id": 20,
     "nombre": "Cargador GaN 30W HORA con Cable Tipo-C",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 16,
     "precioMayor": 12,
     "img": "https://i.postimg.cc/cCTBxCt2/cargador-gan-30w-hora-negro.jpg",
@@ -182,7 +182,7 @@
   {
     "id": 21,
     "nombre": "Audífonos con Cable Jack 3.5mm",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 6,
     "precioMayor": 4,
     "img": "https://i.postimg.cc/hG9x4vHc/audifonos-cable-jack-35mm-blanco.jpg",
@@ -200,7 +200,7 @@
   {
     "id": 23,
     "nombre": "Cargador PD 20W Max HORA con Cable Tipo-C",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 13,
     "precioMayor": 9,
     "img": "https://i.postimg.cc/VsSt57yK/cargador-pd-20w-hora-blanco.jpg",
@@ -218,7 +218,7 @@
   {
     "id": 25,
     "nombre": "Bocina Portátil GreatNice GTS-2422 con Soporte",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 25,
     "precioMayor": 19,
     "img": "https://i.postimg.cc/jj7VD0XD/bocina-portatil-greatnice-gts-2422.jpg",
@@ -227,7 +227,7 @@
   {
     "id": 26,
     "nombre": "Mouse con Cable FCC-M22 USB",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 6,
     "precioMayor": 4,
     "img": "https://i.postimg.cc/ydHGWJWK/mouse-cable-fcc-m22-negro.jpg",
@@ -236,7 +236,7 @@
   {
     "id": 27,
     "nombre": "Audífonos Inalámbricos HORA con Estuche de Carga (24H)",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 18,
     "precioMayor": 13,
     "img": "https://i.postimg.cc/Nf5ds8bB/audifonos-hora-estuche-negro.jpg",
@@ -254,7 +254,7 @@
   {
     "id": 29,
     "nombre": "Batería Solar Somostel 30000mAh con Cables Integrados",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 28,
     "precioMayor": 22,
     "img": "https://i.postimg.cc/13KBMWzZ/bateria-solar-somostel-30000mah.jpg",
@@ -299,7 +299,7 @@
   {
     "id": 34,
     "nombre": "Audífonos Inalámbricos de Diadema P2961 Fashion Boutique",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 18,
     "precioMayor": 13,
     "img": "https://i.postimg.cc/j5xGZwTP/audifonos-diadema-p2961-rosa.jpg",
@@ -308,7 +308,7 @@
   {
     "id": 35,
     "nombre": "Batería Portátil SOVO 20000mAh 22.5W",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 24,
     "precioMayor": 18,
     "img": "https://i.postimg.cc/XqZ1z9z5/bateria-portatil-sovo-20000mah.jpg",
@@ -317,7 +317,7 @@
   {
     "id": 36,
     "nombre": "Audífonos Inalámbricos de Diadema HORA (100H)",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 22,
     "precioMayor": 16,
     "img": "https://i.postimg.cc/wMJZBhQB/audifonos-diadema-hora-100h-negro.jpg",
@@ -326,7 +326,7 @@
   {
     "id": 37,
     "nombre": "Bocinas Multimedia FCC 2.0 Modelo K2037",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 10,
     "precioMayor": 7,
     "img": "https://i.postimg.cc/Y0cDTvKJ/bocinas-multimedia-fcc-k2037.jpg",
@@ -335,7 +335,7 @@
   {
     "id": 38,
     "nombre": "Audífonos Inalámbricos Gamer RGB SMS-CK34",
-    "cat": "Accesorios",
+    "cat": "Electrónicos",
     "precioMinor": 20,
     "precioMayor": 15,
     "img": "https://i.postimg.cc/tJHD28WM/audifonos-rgb-sms-ck34.jpg",
