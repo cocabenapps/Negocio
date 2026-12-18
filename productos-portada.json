@@ -2,19 +2,19 @@
   "portada": [
     {
       "id": 1,
-      "img": "portada-1.jpg",
+      "img": "https://i.postimg.cc/Kvsbz9zr/portada-1.jpg",
       "titulo": "Smartwatch Ultra 3 (Hiwatch Pro)",
       "subtitulo": "Oferta especial -25% OFF · 7 correas intercambiables"
     },
     {
       "id": 2,
-      "img": "portada-2.jpg",
+      "img": "https://i.postimg.cc/4xhD3sjN/portada-2.jpg",
       "titulo": "Audífonos Inalámbricos RGB SMS-CK34",
       "subtitulo": "Oferta especial -30% OFF · Iluminación RGB · Hi-Fi"
     },
     {
       "id": 3,
-      "img": "portada-3.jpg",
+      "img": "https://i.postimg.cc/RFvyGfh0/portada-3.jpg",
       "titulo": "SOVO Power Bank 20000 mAh",
       "subtitulo": "Carga Ultra Rápida 22.5W · Pantalla LED"
     }
