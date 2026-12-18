@@ -397,3 +397,30 @@ a.hero-slide { display: block; text-decoration: none; cursor: pointer; }
   .product-modal-info { padding: 20px; }
   .product-modal-info h2 { font-size: 1.15rem; }
 }
+
+/* ==================== PRECIOS EN CUP ==================== */
+.card-price-cup {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.modal-price-cup {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+.cart-price-cup {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.total-cup {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-top: 2px;
+}
