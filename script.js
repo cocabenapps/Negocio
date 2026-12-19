@@ -7,7 +7,7 @@ const CONFIG = {
 };
 
 const MONEDA = "USD $";
-let tasaCup = 980; // Valor por defecto si config.json falla
+let tasaCup = 980;
 
 // ============================
 // ESTADO GLOBAL
@@ -20,13 +20,9 @@ let busqueda = "";
 let temaActual = localStorage.getItem("tema_rb") || "light";
 let productoModalActual = null;
 
-// Aplicar tema guardado al cargar
 document.documentElement.setAttribute("data-theme", temaActual);
 
-// Helper: Escapar HTML para evitar XSS
 const esc = (str) => String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-// Helper: Formatear CUP con separador de miles
 const fmtCup = (usd) => Math.round(usd * tasaCup).toLocaleString('es-CU');
 
 // ============================
@@ -35,7 +31,8 @@ const fmtCup = (usd) => Math.round(usd * tasaCup).toLocaleString('es-CU');
 const CATEGORIAS_ICONOS = {
   "Todos": `<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>`,
   "Electrónicos": `<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>`,
-  "Ropa": `<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>`,
+  // Icono de Calzado (zapatilla deportiva)
+  "Calzado": `<path d="M2 16h20v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-3z"/><path d="M2 16c2-1 4-3 5-5l2 2 2-1 2 2 3-2 1 1c2 2 3 2 5 2"/><path d="M9 13l1 1"/><path d="M12 12l1 1"/>`,
   "Juguetes": `<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>`,
   "Accesorios": `<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>`,
   "Joyería": `<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/>`,
@@ -43,7 +40,7 @@ const CATEGORIAS_ICONOS = {
 };
 
 // ============================
-// TEMA CLARO / OSCURO
+// TEMA
 // ============================
 function toggleTheme() {
   temaActual = temaActual === "light" ? "dark" : "light";
@@ -63,7 +60,7 @@ function actualizarIconoTema() {
 }
 
 // ============================
-// 1. CARGAR PRODUCTOS, PORTADA Y CONFIG
+// CARGA DE DATOS
 // ============================
 async function cargarProductos() {
   try {
@@ -104,7 +101,7 @@ async function cargarPortada() {
 
 async function cargarConfig() {
   try {
-    const r = await fetch('config.json');
+    const r = await fetch('config.json?t=' + Date.now());
     if (!r.ok) throw new Error("No config");
     const data = await r.json();
     if (typeof data.tasaCup === "number" && data.tasaCup > 0) {
@@ -116,7 +113,7 @@ async function cargarConfig() {
 }
 
 // ============================
-// AUTO-CARRUSEL DE PORTADAS
+// AUTO-CARRUSEL
 // ============================
 let heroAutoTimer = null;
 let heroPausado = false;
@@ -151,10 +148,10 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // ============================
-// 2. INICIALIZACIÓN DE UI
+// INICIALIZACIÓN
 // ============================
 async function init() {
-  await cargarConfig(); // ← Cargar tasa antes de renderizar
+  await cargarConfig();
   const btnMin = document.getElementById("btnMinorista");
   const btnMay = document.getElementById("btnMayorista");
   if (btnMin) btnMin.classList.toggle("active", modoActual === "minorista");
@@ -170,13 +167,12 @@ async function init() {
   setInterval(actualizarEstado, 60000);
 }
 
-// Helper: Precio según modo
 function precioDe(p) {
   return modoActual === "mayorista" ? p.precioMayor : p.precioMinor;
 }
 
 // ============================
-// 3. CAMBIO DE MODO
+// CAMBIO DE MODO
 // ============================
 function cambiarModo(modo) {
   if (modo === modoActual) return;
@@ -210,10 +206,10 @@ function actualizarContactoUI() {
 }
 
 // ============================
-// 4. CATEGORÍAS Y PRODUCTOS
+// CATEGORÍAS Y PRODUCTOS
 // ============================
 function renderCategorias() {
-  const cats = ["Todos", "Electrónicos", "Ropa", "Juguetes", "Accesorios", "Joyería", "Otros"];
+  const cats = ["Todos", "Electrónicos", "Calzado", "Juguetes", "Accesorios", "Joyería", "Otros"];
   const cont = document.getElementById("categories");
   if (!cont) return;
   cont.innerHTML = cats.map(c => `
@@ -268,7 +264,7 @@ function renderProductos() {
 }
 
 // ============================
-// 5. MODAL DE PRODUCTO
+// MODAL DE PRODUCTO
 // ============================
 function abrirModalProducto(id) {
   const prod = productos.find(p => p.id === id);
@@ -316,7 +312,7 @@ document.addEventListener("keydown", e => {
 });
 
 // ============================
-// 6. CARRITO
+// CARRITO
 // ============================
 function agregarCarrito(id, btn) {
   const prod = productos.find(p => p.id === id);
@@ -414,7 +410,7 @@ function guardar() {
 }
 
 // ============================
-// 7. WHATSAPP
+// WHATSAPP
 // ============================
 function sendWhatsApp() {
   if (carrito.length === 0) return;
@@ -433,7 +429,7 @@ function sendWhatsApp() {
 }
 
 // ============================
-// 8. UI GENERAL
+// UI GENERAL
 // ============================
 function toggleCart() {
   const panel = document.getElementById("cartPanel");
@@ -456,7 +452,7 @@ if (searchInput) {
 }
 
 // ============================
-// 9. ESTADO ABIERTO / CERRADO
+// ESTADO ABIERTO / CERRADO
 // ============================
 function actualizarEstado() {
   const badge = document.getElementById("statusBadge");
