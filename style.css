@@ -31,7 +31,7 @@ body {
   background: var(--bg);
   color: var(--text);
   transition: background 0.3s, color 0.3s;
-  padding-bottom: 80px; /* espacio para la barra inferior */
+  padding-bottom: 80px;
 }
 
 .icon { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
@@ -119,7 +119,7 @@ a.hero-slide { display: block; text-decoration: none; cursor: pointer; }
   width: 100%; height: 100%; object-fit: cover; display: block;
 }
 .hero-slide-content {
-  display: none; /* Oculto: tus portadas ya traen el texto integrado */
+  display: none;
 }
 
 /* ==================== SELECTOR MODO ==================== */
@@ -355,8 +355,10 @@ a.hero-slide { display: block; text-decoration: none; cursor: pointer; }
 }
 .product-modal-img {
   width: 100%; height: 100%; min-height: 300px;
-  object-fit: cover; border-radius: 20px 0 0 20px;
+  object-fit: contain;
+  border-radius: 20px 0 0 20px;
   background: var(--bg);
+  padding: 8px;
 }
 .product-modal-info {
   padding: 30px;
@@ -377,26 +379,6 @@ a.hero-slide { display: block; text-decoration: none; cursor: pointer; }
   margin-top: 8px;
 }
 .modal-add-btn { margin-top: 12px; padding: 14px; font-size: 0.95rem; }
-
-/* ==================== RESPONSIVE ==================== */
-@media (max-width: 768px) {
-  .about, .contact-grid { grid-template-columns: 1fr; }
-  .search-bar { display: none; }
-  .menu-toggle { display: block; }
-  .brand-name { display: none; }
-  .header-logo img {
-    height: 32px;
-    max-width: 140px;
-  }
-  .hero-slide { aspect-ratio: 16 / 9; }
-  .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
-  .bottom-nav-item { font-size: 0.65rem; padding: 6px 8px; }
-
-  .product-modal-body { grid-template-columns: 1fr; }
-  .product-modal-img { border-radius: 20px 20px 0 0; max-height: 260px; min-height: 220px; }
-  .product-modal-info { padding: 20px; }
-  .product-modal-info h2 { font-size: 1.15rem; }
-}
 
 /* ==================== PRECIOS EN CUP ==================== */
 .card-price-cup {
@@ -423,4 +405,30 @@ a.hero-slide { display: block; text-decoration: none; cursor: pointer; }
   color: var(--text-muted);
   font-weight: 700;
   margin-top: 2px;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+  .about, .contact-grid { grid-template-columns: 1fr; }
+  .search-bar { display: none; }
+  .menu-toggle { display: block; }
+  .brand-name { display: none; }
+  .header-logo img {
+    height: 32px;
+    max-width: 140px;
+  }
+  .hero-slide { aspect-ratio: 16 / 9; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .bottom-nav-item { font-size: 0.65rem; padding: 6px 8px; }
+
+  .product-modal-body { grid-template-columns: 1fr; }
+  .product-modal-img {
+    border-radius: 20px 20px 0 0;
+    max-height: 260px;
+    min-height: 220px;
+    object-fit: contain;
+    padding: 8px;
+  }
+  .product-modal-info { padding: 20px; }
+  .product-modal-info h2 { font-size: 1.15rem; }
 }
